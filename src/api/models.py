@@ -11,22 +11,22 @@ class User(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
-    password: Mapped[str] = mapped_column(nullable=False)
+    password_hash: Mapped[str] = mapped_column(nullable=False)
 
 # para setear la contraseña (guardarla codificada)
-def set_password(self, password):
-    self.password_hash = generate_password_hash(password).decode("utf-8") #para que la contraseña con salga con caracteres anomalos
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password).decode("utf-8") #para que la contraseña con salga con caracteres anomalos
 
-# Compara si lo que escribe la persona coincide con la anterior contraseña codificada
-def check_password(self, password):
-    return check_password_hash( self.check_password_hash, password)
+    # Compara si lo que escribe la persona coincide con la anterior contraseña codificada
+    def check_password(self, password):
+        return check_password_hash( self.password_hash, password)
 
 
-def serialize(self):
-    return {
-        "id": self.id,
-        "email": self.email,
-        # do not serialize the password, its a security breach
-        }
+    def serialize(self):
+        return {
+            "id": self.id,
+            "email": self.email,
+            # do not serialize the password, its a security breach
+            }
     
 
