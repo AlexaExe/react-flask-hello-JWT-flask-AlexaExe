@@ -33,20 +33,21 @@ export const Home = () => {
 	}, [])
 
 	return (
-		<div className="text-center mt-5">
-			<h1 className="display-4">Hello Rigo!!</h1>
-			<p className="lead">
-				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
-			</p>
-			<div className="alert alert-info">
-				{store.message ? (
-					<span>{store.message}</span>
-				) : (
-					<span className="text-danger">
-						Loading message from the backend (make sure your python 🐍 backend is running)...
-					</span>
-				)}
-			</div>
+		<div className="container mt-5">
+			<h1>Login </h1>
+			<form>
+				<div className="mb-3">
+					<label htmlFor="email" className="form-label"> </label>
+					<input type="text" name= "email" placeholder="Enter your email" className="form-control"/>
+				</div>
+
+				<div className="mb-3">
+					<label for="floatingPassword" htmlFor="password" className="form-label"> </label>
+					<input type="text" name= "password" id="floatingPassword" placeholder="Enter your password" className="form-control"/>
+				</div>
+				<button type= "submit" className="btn btn-success w-80">Login</button>
+
+			</form>
 		</div>
 	);
 }; 
