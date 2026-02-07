@@ -59,12 +59,12 @@ def login():
         User.email == email)).scalar_one_or_none()
     
     if user is None:
-        return jsonify({"error": "invalid email or password"})
+        return jsonify({"error": "invalid email or password"}), 401
     if user.check_password(password):
         access_token = create_access_token(identity=str (user.id)) #no recuerdo por qué aqui es str
         return jsonify({"msg": "login successfully", "token": access_token}), 200
     else: 
-        return jsonify({"error": "Invalid email or password"}), 400
+        return jsonify({"error": "Invalid email or password"}), 401
 
 
 @api.route("/profile", methods=["GET"])

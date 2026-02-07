@@ -1,10 +1,38 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useReducer, useState } from "react"
 import rigoImageUrl from "../assets/img/rigo-baby.jpg";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import { login } from "../services/backendServices.js";
 
 export const Home = () => {
 
 	const { store, dispatch } = useGlobalReducer()
+	const [user, setUser] = useState({
+
+		email: "",
+		password: ""
+	}
+	)
+
+	const handleChange = (e) => {
+		setUser({
+			...user,
+			[e.target.name] : e.target.value
+		})
+	}
+
+	const handleSubmit = (e) => {
+		e.preventDefault()
+		if(!user.email || !user.password){
+			alert("All fields are required")
+			return
+		}
+		
+		login(user)
+	}
+	 
+	console.log(user);
+	
+
 
 	const loadMessage = async () => {
 		try {
@@ -30,20 +58,36 @@ export const Home = () => {
 
 	useEffect(() => {
 		loadMessage()
+		 
 	}, [])
 
 	return (
 		<div className="container mt-5">
 			<h1>Login </h1>
-			<form>
+			<form onSubmit={handleSubmit}>
 				<div className="mb-3">
+
 					<label htmlFor="email" className="form-label"> </label>
-					<input type="text" name= "email" placeholder="Enter your email" className="form-control"/>
+					<input type="text"
+					name= "email"
+					placeholder="Enter your email"
+					className="form-control"
+					value={user.email} 
+					onChange={handleChange}/>
+
 				</div>
 
 				<div className="mb-3">
+
 					<label for="floatingPassword" htmlFor="password" className="form-label"> </label>
-					<input type="text" name= "password" id="floatingPassword" placeholder="Enter your password" className="form-control"/>
+					<input type="password"
+					name= "password"
+					id="floatingPassword"
+					placeholder="Enter your password"
+					className="form-control" 
+					value={user.password} 
+					onChange={handleChange} />
+
 				</div>
 				<button type= "submit" className="btn btn-success w-80">Login</button>
 
