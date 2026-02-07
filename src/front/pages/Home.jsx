@@ -2,10 +2,14 @@ import React, { useEffect, useReducer, useState } from "react"
 import rigoImageUrl from "../assets/img/rigo-baby.jpg";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import { login } from "../services/backendServices.js";
+import { useNavigate } from "react-router-dom";
 
 export const Home = () => {
 
 	const { store, dispatch } = useGlobalReducer()
+	const navigate = useNavigate //pasarle esta función al login y al backend services
+
+
 	const [user, setUser] = useState({
 
 		email: "",
@@ -27,7 +31,7 @@ export const Home = () => {
 			return
 		}
 		
-		login(user)
+		login(user, navigate);
 	}
 	 
 	console.log(user);
@@ -64,7 +68,7 @@ export const Home = () => {
 	return (
 		<div className="container mt-5">
 			<h1>Login </h1>
-			<form onSubmit={handleSubmit}>
+			<form onSubmit={handleSubmit} >
 				<div className="mb-3">
 
 					<label htmlFor="email" className="form-label"> </label>
@@ -89,7 +93,7 @@ export const Home = () => {
 					onChange={handleChange} />
 
 				</div>
-				<button type= "submit" className="btn btn-success w-80">Login</button>
+				<button type= "submit" className="btn btn-success w-80"> Login </button>
 
 			</form>
 		</div>
