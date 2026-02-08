@@ -7,8 +7,8 @@ import { useNavigate } from "react-router-dom";
 export const Home = () => {
 
 	const { store, dispatch } = useGlobalReducer()
-	const navigate = useNavigate //pasarle esta función al login y al backend services
 
+	const navigate = useNavigate; //pasarle esta función al login y al backend services
 
 	const [user, setUser] = useState({
 
@@ -20,22 +20,22 @@ export const Home = () => {
 	const handleChange = (e) => {
 		setUser({
 			...user,
-			[e.target.name] : e.target.value
+			[e.target.name]: e.target.value
 		})
 	}
 
 	const handleSubmit = (e) => {
 		e.preventDefault()
-		if(!user.email || !user.password){
+		if (!user.email || !user.password) {
 			alert("All fields are required")
 			return
 		}
-		
+
 		login(user, navigate);
 	}
-	 
+
 	console.log(user);
-	
+
 
 
 	const loadMessage = async () => {
@@ -62,40 +62,51 @@ export const Home = () => {
 
 	useEffect(() => {
 		loadMessage()
-		 
+
 	}, [])
 
 	return (
-		<div className="container mt-5">
-			<h1>Login </h1>
-			<form onSubmit={handleSubmit} >
-				<div className="mb-3">
+		<div className="home-container">
+			<div className="form-card">
+				<h1>Bienvenido 🐰✨ </h1>
+				<form onSubmit={handleSubmit} >
+					<div className="mb-3">
 
-					<label htmlFor="email" className="form-label"> </label>
-					<input type="text"
-					name= "email"
-					placeholder="Enter your email"
-					className="form-control"
-					value={user.email} 
-					onChange={handleChange}/>
+						<label htmlFor="email" className="form-label"> </label>
+						<input type="text"
+							name="email"
+							placeholder="Enter your email"
+							className="input-field"
+							value={user.email}
+							onChange={handleChange} />
 
-				</div>
+					</div>
 
-				<div className="mb-3">
+					<div className="mb-3">
 
-					<label for="floatingPassword" htmlFor="password" className="form-label"> </label>
-					<input type="password"
-					name= "password"
-					id="floatingPassword"
-					placeholder="Enter your password"
-					className="form-control" 
-					value={user.password} 
-					onChange={handleChange} />
+						<label for="floatingPassword" htmlFor="password" className="form-label"> </label>
+						<input type="password"
+							name="password"
+							placeholder="Enter your password"
+							className="input-field"
+							value={user.password}
+							onChange={handleChange} />
 
-				</div>
-				<button type= "submit" className="btn btn-success w-80"> Login </button>
+					</div>
+					<button type="submit" className="btn btn-success w-80"> Login </button>
 
-			</form>
+				</form>
+				<p className="register-text">
+					¿No tienes una cuenta?
+					<button
+						className="btn btn-primary"
+						onClick={() => navigate("/register")}>
+						{/* mirar si esto queda bien */}
+						Crear una aquí
+					</button>
+
+				</p>
+			</div>
 		</div>
 	);
 }; 

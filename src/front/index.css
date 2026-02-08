@@ -1,0 +1,59 @@
+.home-container{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height:100vh; 
+    /* mirar que tal va este tamaño de height */
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    padding: 2rem;
+} 
+
+.form-card{
+    background: white;
+    padding: 2rem 3rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.input-field{
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.8rem 0;
+  border: 1px solid #ccc;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: #8e44ad;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #732d91;
+}
+
+.register-text {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.register-btn {
+  margin-left: 0.5rem;
+  background: none;
+  border: none;
+  color: #8e44ad;
+  cursor: pointer;
+  font-weight: bold;
+}
