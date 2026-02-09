@@ -27,7 +27,8 @@ export const Register = () => {
 
 
   const handleSubmit = (e) => {
-    e.    entDefault()
+    e.preventDefault()  //esto evita que se recargue la pagina y, mis datos puedan enviarse al backend y 
+    //que tampoco se muestren en la URL
     //para validaciones
       if (!newUser.email || !newUser.password || !newUser.confirmPassword) {
           alert("All fields are required")

@@ -66,7 +66,7 @@ export const Private = () => {
 
                         {/* BADGE PARA MASTERKEY */}
 
-                        {user.email =="elior_masterkey.dev" && (
+                        {user.email =="elior_masterkey@dev.io" && (
                             <div className="badge-masterkey">
                                 <span className="badge-text">
                                     🔑 MASTERKEY ACCESS | Gracias por todo Elior 🔑
@@ -84,7 +84,7 @@ export const Private = () => {
                                 <img 
                                     src= { 
 
-                                        user.email =="elior_masterkey.dev"
+                                        user.email =="elior_masterkey@dev.io"
 
                                        ? "src/WhatsApp Image 2026-02-09 at 19.27.05.jpeg" //foto masterkey
                                        : "src/WhatsApp Image 2026-02-09 at 01.21.34.jpeg" //foto users general
