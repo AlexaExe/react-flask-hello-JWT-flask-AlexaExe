@@ -4,11 +4,12 @@ import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import { login } from "../services/backendServices.js";
 import { useNavigate } from "react-router-dom";
 
+
 export const Home = () => {
 
 	const { store, dispatch } = useGlobalReducer()
 
-	const navigate = useNavigate; //pasarle esta función al login y al backend services
+	const navigate = useNavigate(); //pasarle esta función al login y al backend services
 
 	const [user, setUser] = useState({
 
@@ -34,7 +35,7 @@ export const Home = () => {
 		login(user, navigate);
 	}
 
-	console.log(user);
+	console.log(user); // mirar si esto hace falta o lo borro 
 
 
 
@@ -66,46 +67,50 @@ export const Home = () => {
 	}, [])
 
 	return (
-		<div className="home-container">
-			<div className="form-card">
-				<h1>Bienvenido 🐰✨ </h1>
-				<form onSubmit={handleSubmit} >
-					<div className="mb-3">
+		<div className="cyber-home">
+			<div className="cyber-login-card">
 
-						<label htmlFor="email" className="form-label"> </label>
+				<h1 className="login-title">Bienvenido 🐰✨ </h1>
+				<h2 className="login-title">¡Qué bueno verte devuelta!</h2>
+
+				<form onSubmit={handleSubmit} >
+					<div className="input-group">
+
 						<input type="text"
 							name="email"
 							placeholder="Enter your email"
-							className="input-field"
+							className="cyber-input"
 							value={user.email}
 							onChange={handleChange} />
 
 					</div>
 
-					<div className="mb-3">
+					<div className="input-group">
 
-						<label for="floatingPassword" htmlFor="password" className="form-label"> </label>
+					
 						<input type="password"
 							name="password"
 							placeholder="Enter your password"
-							className="input-field"
+							className="cyber-input"
 							value={user.password}
 							onChange={handleChange} />
 
 					</div>
-					<button type="submit" className="btn btn-success w-80"> Login </button>
+					<button type="submit" className="cyber-btn-login"> LOGIN </button>
+
+					<p className="register-text">
+						¿No tienes una cuenta?
+						<button
+						type="button"
+							className="cyber-btn-register"
+							onClick={() => navigate("/register")}>
+							{/* mirar si esto queda bien */}
+							Crear una aquí
+						</button>
+
+					</p>
 
 				</form>
-				<p className="register-text">
-					¿No tienes una cuenta?
-					<button
-						className="btn btn-primary"
-						onClick={() => navigate("/register")}>
-						{/* mirar si esto queda bien */}
-						Crear una aquí
-					</button>
-
-				</p>
 			</div>
 		</div>
 	);

@@ -1,0 +1,131 @@
+/* ===== FUENTES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+/* ===== COLORES ===== */
+:root {
+    --neon-pink: #FF006E;
+    --neon-cyan: #00F0FF;
+    --neon-purple: #B026FF;
+    --dark-bg: #0a0a0a;
+    --dark-card: #1a1a2e;
+}
+
+/* ===== FONDO ===== */
+.cyber-home {
+    min-height: 100vh;
+    background: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ===== TARJETA DE LOGIN ===== */
+.cyber-login-card {
+    background: var(--dark-card);
+    border: 2px solid var(--neon-cyan);
+    padding: 40px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+/* ===== TÍTULO ===== */
+.login-title {
+    text-align: center;
+    font-size: 24px;
+    color: var(--neon-cyan);
+    margin: 0 0 30px 0;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px var(--neon-cyan);
+}
+
+/* ===== INPUTS ===== */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.cyber-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-purple);
+    color: white;
+    padding: 15px;
+    font-size: 14px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.cyber-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.cyber-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* ===== BOTÓN LOGIN ===== */
+.cyber-btn-login {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.cyber-btn-login:hover {
+    background: var(--neon-pink);
+    color: white;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* ===== TEXTO DE REGISTRO ===== */
+.register-text {
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ===== BOTÓN REGISTRARSE ===== */
+.cyber-btn-register {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.cyber-btn-register:hover {
+    background: var(--neon-cyan);
+    color: var(--dark-bg);
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .cyber-login-card {
+        padding: 25px;
+    }
+    
+    .login-title {
+        font-size: 20px;
+    }
+}

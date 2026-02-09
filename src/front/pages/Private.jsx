@@ -4,14 +4,12 @@ import { privateCheck } from "../services/backendServices"
 
 export const Private = () => {
     const navigate = useNavigate()
-
-
     const [loading, setLoading] = useState(true)
     const [user, setUser] = useState(null)
 
     const checkToken = async () => {
         const response = await privateCheck() //asincrona para esperar el resultado del check
-        console.log(response);
+
         if (response) {
             setUser(response)
             setLoading(false)
@@ -23,41 +21,107 @@ export const Private = () => {
 
     }
 
-    console.log(user); //para setear el user
-
-
 
     useEffect(() => {
         if (!localStorage.getItem("token")) {
             setTimeout(() => {
-
                 navigate("/")
             }, 1000);
 
         } else {
             checkToken() //para verificar el token
         }
+
         privateCheck()
-    })
-   
+    }, []) // para que se ejecute sólo una vez
 
-return (
+    const handleLogout = () => {
+        localStorage.removeItem("token") //botón para cerrar cesión
+        navigate("/")
+    }
 
-    <>
-        {loading ? (
-            <div className="spinner-border" role="status">
-                <span className="visually-hidden">
-                    Loading...
-                </span>
+    return (
+        <>
+            {loading ? (
+                // PANTALLA DE CARGA
+                <div className="cyber-loading">
+                    <div className="spinner"></div>
+                    <p className="loading-text">CARGANDO...</p>
+                </div>
+            ) : (
+                // PANTALLA PRINCIPAL
+                <div className="cyber-page">
+                    
+                    <div className="cyber-card">
+                        
+                        {/* TÍTULO */}
+                        <div className="header">
+                            <h1 className="title">
+                                BIENVENIDA {user?.email?.split('@')[0]?.toUpperCase() || 'USER'} 
+                                {/* esta parte es para que salga el nombre del usuario que se ha registrado en el backend
+                                hasta el "@" */}
+                            </h1>
+                            <p className="subtitle">Zona Privada Activada</p>
+                        </div>
 
-            </div>
-        ) : (
-            <h1>Hola</h1>
-        )}
+                        {/* FOTO DE PERFIL */}
+                        <div className="profile-section">
+                            <div className="avatar-container">
+                                <img 
+                                    src="src/WhatsApp Image 2026-02-09 at 01.21.34.jpeg" 
+                                    alt="Profile" 
+                                    className="avatar-img"
+                                />
+                                {/* Puedes cambiar la URL por cualquier imagen */}
+                            </div>
+                            
+                            {/* INFORMACIÓN DEL USUARIO */}
+                            <div className="info-grid">
+                                
+                                <div className="info-box">
+                                    <span className="info-label">EMAIL</span>
+                                    <span className="info-value">{user?.email || 'No disponible'}</span>
+                                </div>
+                                
+                                {user?.id && (
+                                    <div className="info-box">
+                                        <span className="info-label">USER ID</span>
+                                        <span className="info-value">#{user.id}</span>
+                                    </div>
+                                )}
+                                
+                                <div className="info-box">
+                                    <span className="info-label">ESTADO</span>
+                                    <span className="status-active">● ACTIVO</span>
+                                </div>
 
-    </>
+                                <div className="info-box">
+                                    <span className="info-label">SEGURIDAD</span>
+                                    <span className="status-secure">🔒 SEGURO</span>
+                                </div>
+                                
+                            </div>
+                        </div>
 
-)
+                        {/* MENSAJE */}
+                        <div className="message-box">
+                            <p className="message-text">
+                                ⚠ Tu sesión está protegida. Solo tú tienes acceso a esta información.
+                            </p>
+                        </div>
+
+                        {/* BOTÓN DE CERRAR SESIÓN */}
+                        <div className="actions">
+                            <button className="logout-btn" onClick={handleLogout}>
+                                CERRAR SESIÓN
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            )}
+        </>
+    )
 
 };
 
