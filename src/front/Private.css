@@ -244,3 +244,21 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* BADGE MASTERKEY */
+.badge-masterkey{
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(90deg, #B026FF, #FF006E);
+    margin-bottom: 20px;
+    border: 2px solid #00F0FF;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.badge-text{
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}

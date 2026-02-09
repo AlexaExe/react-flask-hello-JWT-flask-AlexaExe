@@ -27,7 +27,7 @@ export const Register = () => {
 
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.    entDefault()
     //para validaciones
       if (!newUser.email || !newUser.password || !newUser.confirmPassword) {
           alert("All fields are required")
@@ -79,7 +79,7 @@ export const Register = () => {
             />
           </div>
 
-          {/* CONFIRMAR PASSWORD */}
+          {/* CONFIRMAR PASSWORD (ESTO SOLO OCURRE EN EL FRONTEND) */}
           <div className="input-group">
             <input
               type="password"

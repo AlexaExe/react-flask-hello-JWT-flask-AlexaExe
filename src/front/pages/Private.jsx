@@ -57,33 +57,54 @@ export const Private = () => {
                         {/* TÍTULO */}
                         <div className="header">
                             <h1 className="title">
-                                BIENVENIDA {user?.email?.split('@')[0]?.toUpperCase() || 'USER'} 
+                                BIENVENID@ {user.email.split('@')[0].toUpperCase() || 'USER'} 
                                 {/* esta parte es para que salga el nombre del usuario que se ha registrado en el backend
-                                hasta el "@" */}
+                                hasta el "@" y salga en mayusculas*/}
                             </h1>
                             <p className="subtitle">Zona Privada Activada</p>
                         </div>
 
+                        {/* BADGE PARA MASTERKEY */}
+
+                        {user.email =="elior_masterkey.dev" && (
+                            <div className="badge-masterkey">
+                                <span className="badge-text">
+                                    🔑 MASTERKEY ACCESS | Gracias por todo Elior 🔑
+                                </span>
+
+                            </div>
+                        )}
+
+
+
                         {/* FOTO DE PERFIL */}
                         <div className="profile-section">
                             <div className="avatar-container">
+                                {/* voy a crear una condicion para que reconozca un usuario masterKey */}
                                 <img 
-                                    src="src/WhatsApp Image 2026-02-09 at 01.21.34.jpeg" 
+                                    src= { 
+
+                                        user.email =="elior_masterkey.dev"
+
+                                       ? "src/WhatsApp Image 2026-02-09 at 19.27.05.jpeg" //foto masterkey
+                                       : "src/WhatsApp Image 2026-02-09 at 01.21.34.jpeg" //foto users general
+                                    } 
                                     alt="Profile" 
-                                    className="avatar-img"
+                                    className="avatar-img" 
+                                   
                                 />
-                                {/* Puedes cambiar la URL por cualquier imagen */}
+
                             </div>
                             
-                            {/* INFORMACIÓN DEL USUARIO */}
+                            {/* INFORMACIÓN OBTENIDA DEL USUARIO */}
                             <div className="info-grid">
                                 
                                 <div className="info-box">
                                     <span className="info-label">EMAIL</span>
-                                    <span className="info-value">{user?.email || 'No disponible'}</span>
+                                    <span className="info-value">{user.email || 'No disponible'}</span>
                                 </div>
                                 
-                                {user?.id && (
+                                {user.id && (
                                     <div className="info-box">
                                         <span className="info-label">USER ID</span>
                                         <span className="info-value">#{user.id}</span>
@@ -103,7 +124,7 @@ export const Private = () => {
                             </div>
                         </div>
 
-                        {/* MENSAJE */}
+                        {/* MENSAJE SEGURIDAD */}
                         <div className="message-box">
                             <p className="message-text">
                                 ⚠ Tu sesión está protegida. Solo tú tienes acceso a esta información.
@@ -125,6 +146,6 @@ export const Private = () => {
 
 };
 
-
+// NOTAS:
 // si el usuario no está registrado darle la opcion de registrarse
 // que sale si te logueas con un token valido 
